@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>何锟塬 · Golang后端开发简历</title>
+    <!-- 引入 Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide 图标库 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-color: #2563eb;
+            --card-bg: #f8fafc;
+            --border-light: #e2e8f0;
+            --tag-bg: #eef2ff;
+            --tag-text: #1e40af;
+            --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-md: 0 10px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.02);
+            --transition: all 0.25s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0b1120;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent-color: #60a5fa;
+            --card-bg: #1e293b;
+            --border-light: #334155;
+            --tag-bg: #1e293b;
+            --tag-text: #a5f3fc;
+            --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+            --shadow-md: 0 10px 25px -5px rgb(0 0 0 / 0.4);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.55;
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* 主题切换按钮 */
+        .theme-toggle {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.8rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(4px);
+            border: 1px solid var(--border-light);
+            color: var(--text-primary);
+            padding: 0.6rem;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.08);
+            border-color: var(--accent-color);
+        }
+
+        /* 头部区域 + 个人信息双栏布局 */
+        .header-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .header-left h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-color) 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.35rem;
+        }
+
+        .title-tag {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--accent-color);
+            border-left: 3px solid var(--accent-color);
+            padding-left: 0.8rem;
+            margin-top: 0.25rem;
+        }
+
+        .contact-info {
+            background: var(--card-bg);
+            padding: 1rem 1.5rem;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 0.75rem;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-item i {
+            width: 18px;
+            height: 18px;
+            color: var(--accent-color);
+        }
+
+        .badge-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .badge {
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid var(--border-light);
+        }
+
+        /* 通用分区 */
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent-color);
+            margin-bottom: 1.25rem;
+            border-bottom: 2px solid var(--border-light);
+            display: inline-block;
+            padding-bottom: 0.4rem;
+        }
+
+        /* 经历卡片 & 时间线样式 */
+        .exp-card {
+            background: var(--card-bg);
+            border-radius: 1.25rem;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .exp-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-color);
+        }
+
+        .exp-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .exp-sub {
+            font-weight: 600;
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            margin: 0.2rem 0 0.5rem 0;
+        }
+
+        .exp-date {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            background: var(--bg-color);
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+        }
+
+        .exp-desc {
+            margin-top: 0.75rem;
+            padding-left: 0.2rem;
+        }
+
+        .exp-desc ul {
+            list-style: none;
+        }
+
+        .exp-desc li {
+            position: relative;
+            padding-left: 1.4rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        .exp-desc li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        /* 项目网格 */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 1.25rem;
+            border: 1px solid var(--border-light);
+            padding: 1.4rem;
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        .project-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .tech-stack {
+            font-size: 0.75rem;
+            font-family: monospace;
+            background: var(--tag-bg);
+            display: inline-block;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            margin: 0.6rem 0 0.7rem 0;
+            color: var(--tag-text);
+        }
+
+        .project-desc p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.6rem;
+        }
+
+        .project-desc ul {
+            margin-top: 0.5rem;
+            padding-left: 1.2rem;
+        }
+
+        .project-desc li {
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+            color: var(--text-secondary);
+        }
+
+        /* 技能标签 */
+        .skills-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-top: 0.5rem;
+        }
+
+        .skill-item {
+            background: var(--tag-bg);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: 0.2s;
+            border: 1px solid var(--border-light);
+        }
+
+        .skill-item:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .self-eval {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            padding: 1.2rem 1.5rem;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-light);
+            padding-top: 1.8rem;
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 1.8rem 1.2rem;
+            }
+            .header-left h1 {
+                font-size: 2rem;
+            }
+            .contact-info {
+                flex-direction: column;
+                gap: 0.7rem;
+            }
+            .exp-header {
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+        }
+
+        .fade-in {
+            animation: fadeUp 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="theme-toggle" aria-label="深色/浅色模式">
+        <i data-lucide="sun" class="sun-icon"></i>
+        <i data-lucide="moon" class="moon-icon" style="display: none;"></i>
+    </button>
+
+    <div class="container">
+        <!-- 头部区域：姓名 + 联系方式 + 基本资料 -->
+        <div class="fade-in" style="animation-delay: 0s;">
+            <div class="header-row">
+                <div class="header-left">
+                    <h1>何锟塬</h1>
+                    <div class="title-tag">golang后端开发</div>
+                </div>
+            </div>
+            <!-- 联系方式卡片 -->
+            <div class="contact-info">
+                <div class="contact-item"><i data-lucide="phone"></i><span>17765205045</span></div>
+                <div class="contact-item"><i data-lucide="mail"></i><span>hokwanyuen@qq.com</span></div>
+                <div class="contact-item"><i data-lucide="calendar"></i><span>21岁</span></div>
+                <div class="contact-item"><i data-lucide="user"></i><span>男</span></div>
+            </div>
+        </div>
+
+        <!-- 教育背景 -->
+        <section class="fade-in" style="animation-delay: 0.05s;">
+            <h2>教育背景</h2>
+            <div class="exp-card">
+                <div class="exp-header">
+                    <span class="exp-title">华中科技大学 · 电子信息与通信学院</span>
+                    <span class="exp-date">2023.9 - 至今</span>
+                </div>
+                <div class="exp-sub">电子信息工程 本科（2023级）</div>
+                <div class="exp-desc">
+                    <ul>
+                        <li>2023.9 - 2025.6 电子信息工程专业课程学习</li>
+                        <li>2025.6 - 至今  基于项目信息类专业教育实验班 (2+2)，强化工程实践与科研创新能力</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 在校经历 / 团队经历 -->
+        <section class="fade-in" style="animation-delay: 0.1s;">
+            <h2>在校经历</h2>
+            <div class="exp-card">
+                <div class="exp-header">
+                    <span class="exp-title">华中科技大学 Dian 团队 (基于导师制的人才孵化站)</span>
+                    <span class="exp-date">2023.10 - 至今</span>
+                </div>
+                <div class="exp-sub">智慧医疗组 · 核心开发 & 信息化组 · 运维/开发</div>
+                <div class="exp-desc">
+                    <ul>
+                        <li><strong>智慧医疗组 核心开发</strong> — 对接同济医院合作项目，研发卵巢癌、自闭症领域临床医生助手 Web 系统，落地“互联网+医疗”场景，积累医疗行业需求对接与前后端协作经验。</li>
+                        <li><strong>信息化组 运维 &amp; 开发</strong> — 负责飞书签到系统、团队报名系统的开发与维护，保障团队信息化工具高效运转。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 代表项目（核心项目突出）-->
+        <section class="fade-in" style="animation-delay: 0.15s;">
+            <h2>代表项目</h2>
+            <div class="project-grid">
+                <!-- 智慧医疗Dian随访IM系统 -->
+                <div class="project-card">
+                    <div class="project-name">
+                        <i data-lucide="message-square"></i> 智慧医疗Dian随访IM系统
+                        <span style="font-size: 0.7rem; font-weight: normal; background: var(--tag-bg); padding: 2px 8px; border-radius: 40px;">后端开发 · 2024.03 - 至今</span>
+                    </div>
+                    <div class="project-desc">
+                        <p>以微信公众号为入口的医患交流平台，实现病例长期保存与便捷随访，已成功上线稳定运行。</p>
+                        <div class="tech-stack">Go + Redis + MySQL · JWT · Zap · Viper · Gin · GORM · WebSocket · SSE</div>
+                        <ul>
+                            <li>实现微信生态扫码快捷登录，打通公众号用户体系，简化医护人员准入流程。</li>
+                            <li>集成 DeepSeek 大语言模型与讯飞多模态能力，实现诊疗单文字智能识别。</li>
+                            <li>基于 SSE 流式推送实现模型对话内容实时输出，优化前端体验，降低医生等待时延。</li>
+                            <li>基于 JWT 鉴权，配合 Zap 高性能日志、Viper 配置管理，保障接口安全与可观测性。</li>
+                            <li>MySQL 消息持久化 + Redis 消息队列/缓存/幂等性处理，保证系统高并发场景稳定。</li>
+                            <li>负责随访小助手 Agent 开发，辅助医生高效搭建随访问卷与工作流。</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- 可扩展更多项目（如果之后增加，但此处保持原数据一致，仅一个核心项目即可，但风格一致。）-->
+            </div>
+            <!-- 注: 根据提供的资料仅这一个主要项目，但简历布局完整 -->
+        </section>
+
+        <!-- 专业技能 -->
+        <section class="fade-in" style="animation-delay: 0.2s;">
+            <h2>专业技能</h2>
+            <div class="skills-cloud">
+                <span class="skill-item">Go / Golang</span>
+                <span class="skill-item">Gin / GORM</span>
+                <span class="skill-item">MySQL (索引/事务/锁)</span>
+                <span class="skill-item">Redis (缓存/穿透/雪崩)</span>
+                <span class="skill-item">GMP调度 / GC / 内存模型</span>
+                <span class="skill-item">Channel / Map / Slice 底层</span>
+                <span class="skill-item">设计模式 (单例/工厂/策略)</span>
+                <span class="skill-item">Docker / Docker-compose</span>
+                <span class="skill-item">Git 协作</span>
+                <span class="skill-item">数据结构 & 算法</span>
+                <span class="skill-item">计算机网络 / 操作系统</span>
+            </div>
+            <!-- 额外补充详细描述（原资料有熟悉细节）-->
+            <div style="margin-top: 1rem; background: var(--card-bg); padding: 1rem; border-radius: 1rem; border: 1px solid var(--border-light);">
+                <p style="font-size: 0.9rem; color: var(--text-secondary); display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <span>✅ 深入理解 Go GMP调度模型、GC机制、内存模型及slice/map/channel底层实现</span><br>
+                    <span>✅ Gin/Gorm 熟练运用，MySQL优化经验；Redis高并发场景处理（穿透/雪崩/击穿）</span><br>
+                    <span>✅ 熟练使用Docker、docker-compose 部署微服务，Git flow 规范协作</span><br>
+                    <span>✅ 掌握常用设计模式与常见算法/网络/OS知识</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- 自我评价 + 额外兴趣/软实力 -->
+        <section class="fade-in" style="animation-delay: 0.25s;">
+            <h2>自我评价</h2>
+            <div class="self-eval">
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <li>📌 快速学习能力：能够迅速掌握新技术并有效落地实际项目，主动调研前沿方案。</li>
+                    <li>📌 工程规范意识：严格遵守代码规范与开发流程，重视文档沉淀与团队协作。</li>
+                    <li>📌 责任心 & 领导力：曾担任大创项目负责人与项目组组长，善于沟通协调，推动项目交付。</li>
+                    <li>📌 技术热情：对微服务、分布式系统、gRPC 等方向保持浓厚兴趣，持续学习并投入实践。</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2025 何锟塬  | 简历持续更新</p>
+        </footer>
+    </div>
+
+    <script>
+        // 初始化lucide图标
+        function initIcons() {
+            if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                lucide.createIcons();
+            } else {
+                setTimeout(initIcons, 100);
+            }
+        }
+        initIcons();
+
+        // 深色/浅色模式切换
+        const themeToggle = document.getElementById('theme-toggle');
+        const sunIcon = themeToggle.querySelector('.sun-icon');
+        const moonIcon = themeToggle.querySelector('.moon-icon');
+
+        const applyTheme = (theme) => {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            if (theme === 'dark') {
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'block';
+            } else {
+                sunIcon.style.display = 'block';
+                moonIcon.style.display = 'none';
+            }
+            // 重新渲染图标，防止颜色异常
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        };
+
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const defaultTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+        applyTheme(defaultTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            const newTheme = current === 'light' ? 'dark' : 'light';
+            applyTheme(newTheme);
+        });
+
+        // 渐现动画重置 (避免一开始不可见)
+        document.querySelectorAll('.fade-in').forEach((el, idx) => {
+            el.style.animation = `fadeUp 0.5s ease forwards`;
+            el.style.animationDelay = `${idx * 0.03}s`;
+        });
+    </script>
+    <!-- 确保所有图标渲染（处理动态图标） -->
+    <script>
+        window.addEventListener('load', function() {
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
