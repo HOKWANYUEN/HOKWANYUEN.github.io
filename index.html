@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
@@ -29,6 +29,11 @@
             --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
             --shadow-md: 0 10px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.02);
             --transition: all 0.25s ease;
+            --section-gap: 3rem;
+        }
+
+        html {
+            color-scheme: dark;
         }
 
         [data-theme="dark"] {
@@ -50,6 +55,9 @@
             color: var(--text-primary);
             line-height: 1.55;
             transition: var(--transition);
+            background-image:
+                radial-gradient(circle at top, rgb(59 130 246 / 0.12), transparent 32%),
+                radial-gradient(circle at 80% 10%, rgb(14 165 233 / 0.08), transparent 24%);
         }
 
         .container {
@@ -84,44 +92,80 @@
         }
 
         /* 头部区域 + 个人信息双栏布局 */
-        .header-row {
+        .hero {
             display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 2rem;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: var(--section-gap);
         }
 
-        .header-left h1 {
-            font-size: 2.8rem;
+        .hero h1 {
+            font-size: clamp(2.3rem, 6vw, 3.4rem);
             font-weight: 800;
             letter-spacing: -0.02em;
             background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-color) 100%);
             background-clip: text;
             -webkit-background-clip: text;
             color: transparent;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0;
+            text-align: center;
         }
 
-        .title-tag {
-            font-size: 1.2rem;
-            font-weight: 500;
-            color: var(--accent-color);
-            border-left: 3px solid var(--accent-color);
-            padding-left: 0.8rem;
-            margin-top: 0.25rem;
-        }
-
-        .contact-info {
+        .profile-card {
             background: var(--card-bg);
-            padding: 1rem 1.5rem;
+            padding: 1.3rem 1.4rem;
             border-radius: 1.5rem;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            margin-top: 0.75rem;
             border: 1px solid var(--border-light);
             box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(12px);
+            transition: var(--transition);
+        }
+
+        .profile-card {
+            width: min(100%, 720px);
+            max-width: 720px;
+            margin: 0 auto var(--section-gap);
+        }
+
+        .skills-card {
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-card:hover,
+        .skills-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-color);
+        }
+
+        .profile-card-top {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            justify-content: center;
+            width: fit-content;
+            margin: 0 auto 1rem;
+            text-align: center;
+        }
+
+        .profile-card-top i {
+            width: 22px;
+            height: 22px;
+            color: var(--accent-color);
+            flex-shrink: 0;
+        }
+
+        .profile-card-top span {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
         }
 
         .contact-item {
@@ -130,12 +174,62 @@
             gap: 0.6rem;
             font-size: 0.9rem;
             color: var(--text-secondary);
+            padding: 0.9rem 1rem;
+            border-radius: 1rem;
+            background: color-mix(in srgb, var(--bg-color) 65%, transparent);
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+            border-color: var(--accent-color);
         }
 
         .contact-item i {
             width: 18px;
             height: 18px;
             color: var(--accent-color);
+        }
+
+        .skills-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .skills-text p {
+            position: relative;
+            padding-left: 1.1rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .skills-text p::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            line-height: 1.7;
+        }
+
+        .skills-text p:hover {
+            transform: translateX(4px);
+        }
+
+        .skills-card {
+            background: var(--card-bg);
+            padding: 1.25rem 1.5rem;
+            border-radius: 1.25rem;
+            border: 1px solid var(--border-light);
+            border-left: 4px solid var(--accent-color);
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
         }
 
         .badge-group {
@@ -157,7 +251,7 @@
 
         /* 通用分区 */
         section {
-            margin-bottom: 3rem;
+            margin-bottom: var(--section-gap);
         }
 
         h2 {
@@ -179,6 +273,7 @@
             padding: 1.25rem 1.5rem;
             margin-bottom: 1.5rem;
             border: 1px solid var(--border-light);
+            border-left: 4px solid var(--accent-color);
             transition: var(--transition);
             box-shadow: var(--shadow-sm);
         }
@@ -209,12 +304,26 @@
             margin: 0.2rem 0 0.5rem 0;
         }
 
+        .exp-team-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin: 0.15rem 0 0.65rem 0;
+        }
+
         .exp-date {
             font-size: 0.8rem;
             color: var(--text-secondary);
             background: var(--bg-color);
-            padding: 0.2rem 0.7rem;
+            padding: 0.28rem 0.75rem;
             border-radius: 30px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .exp-date:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-color);
         }
 
         .exp-desc {
@@ -232,6 +341,11 @@
             margin-bottom: 0.5rem;
             font-size: 0.92rem;
             color: var(--text-secondary);
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .exp-desc li:hover {
+            transform: translateX(4px);
         }
 
         .exp-desc li::before {
@@ -240,6 +354,27 @@
             left: 0;
             color: var(--accent-color);
             font-weight: 600;
+        }
+
+        .edu-list li {
+            display: grid;
+            grid-template-columns: 9.6rem 1fr;
+            column-gap: 1.25rem;
+            padding-left: 0;
+            align-items: start;
+        }
+
+        .edu-list li::before {
+            content: none;
+        }
+
+        .edu-time {
+            color: var(--text-secondary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .edu-major {
+            color: var(--text-secondary);
         }
 
         /* 项目网格 */
@@ -253,6 +388,7 @@
             background: var(--card-bg);
             border-radius: 1.25rem;
             border: 1px solid var(--border-light);
+            border-left: 4px solid var(--accent-color);
             padding: 1.4rem;
             transition: var(--transition);
         }
@@ -268,12 +404,24 @@
             font-weight: 700;
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            flex-wrap: nowrap;
             gap: 0.5rem;
             margin-bottom: 0.8rem;
         }
 
+        .project-title {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .project-name .exp-date {
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
         .tech-stack {
-            font-size: 0.75rem;
+            font-size: 0.95rem;
             font-family: monospace;
             background: var(--tag-bg);
             display: inline-block;
@@ -284,20 +432,38 @@
         }
 
         .project-desc p {
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: var(--text-secondary);
             margin-bottom: 0.6rem;
         }
 
         .project-desc ul {
             margin-top: 0.5rem;
-            padding-left: 1.2rem;
+            list-style: none;
+            padding-left: 0;
         }
 
         .project-desc li {
-            font-size: 0.85rem;
+            position: relative;
+            padding-left: 1.1rem;
+            font-size: 0.95rem;
             margin-bottom: 0.4rem;
             color: var(--text-secondary);
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .project-desc li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+
+        .project-desc li:hover {
+            transform: translateX(4px);
         }
 
         /* 技能标签 */
@@ -328,7 +494,37 @@
             background: var(--card-bg);
             border-radius: 1rem;
             padding: 1.2rem 1.5rem;
+            border: 1px solid transparent;
             border-left: 4px solid var(--accent-color);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .self-eval:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-color);
+        }
+
+        .self-eval li {
+            position: relative;
+            padding-left: 1.1rem;
+            color: var(--text-secondary);
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .self-eval li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+
+        .self-eval li:hover {
+            transform: translateX(4px);
         }
 
         footer {
@@ -344,16 +540,12 @@
             .container {
                 padding: 1.8rem 1.2rem;
             }
-            .header-left h1 {
-                font-size: 2rem;
+            .profile-grid {
+                grid-template-columns: 1fr;
             }
-            .contact-info {
-                flex-direction: column;
-                gap: 0.7rem;
-            }
-            .exp-header {
-                flex-direction: column;
-                gap: 0.3rem;
+            .edu-list li {
+                grid-template-columns: 1fr;
+                row-gap: 0.1rem;
             }
         }
 
@@ -386,24 +578,24 @@
     </button>
 
     <div class="container">
-        <!-- 头部区域：姓名 + 联系方式 + 基本资料 -->
         <div class="fade-in" style="animation-delay: 0s;">
-            <div class="header-row">
-                <div class="header-left">
-                    <h1>何锟塬</h1>
-                    <div class="title-tag">golang后端开发</div>
-                </div>
+            <div class="hero">
+                <h1>何锟塬</h1>
             </div>
-            <!-- 联系方式卡片 -->
-            <div class="contact-info">
-                <div class="contact-item"><i data-lucide="phone"></i><span>17765205045</span></div>
-                <div class="contact-item"><i data-lucide="mail"></i><span>hokwanyuen@qq.com</span></div>
-                <div class="contact-item"><i data-lucide="calendar"></i><span>21岁</span></div>
-                <div class="contact-item"><i data-lucide="user"></i><span>男</span></div>
+            <div class="profile-card">
+                <div class="profile-card-top">
+                    <i data-lucide="target"></i>
+                    <span>Golang 后端开发</span>
+                </div>
+                <div class="profile-grid">
+                    <div class="contact-item"><i data-lucide="phone"></i><span>17765205045</span></div>
+                    <div class="contact-item"><i data-lucide="mail"></i><span>hokwanyuen@qq.com</span></div>
+                    <div class="contact-item"><i data-lucide="calendar"></i><span>21岁</span></div>
+                    <div class="contact-item"><i data-lucide="user"></i><span>男</span></div>
+                </div>
             </div>
         </div>
 
-        <!-- 教育背景 -->
         <section class="fade-in" style="animation-delay: 0.05s;">
             <h2>教育背景</h2>
             <div class="exp-card">
@@ -413,22 +605,22 @@
                 </div>
                 <div class="exp-sub">电子信息工程 本科（2023级）</div>
                 <div class="exp-desc">
-                    <ul>
-                        <li>2023.9 - 2025.6 电子信息工程专业课程学习</li>
-                        <li>2025.6 - 至今  基于项目信息类专业教育实验班 (2+2)，强化工程实践与科研创新能力</li>
+                    <ul class="edu-list">
+                        <li><span class="edu-time">2023.9 - 2025.6</span><span class="edu-major">电子信息工程</span></li>
+                        <li><span class="edu-time">2025.9 - 至今</span><span class="edu-major">基于项目信息类专业教育实验班(2+2)</span></li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- 在校经历 / 团队经历 -->
         <section class="fade-in" style="animation-delay: 0.1s;">
             <h2>在校经历</h2>
             <div class="exp-card">
                 <div class="exp-header">
-                    <span class="exp-title">华中科技大学 Dian 团队 (基于导师制的人才孵化站)</span>
+                    <span class="exp-title">华中科技大学 Dian 团队</span>
                     <span class="exp-date">2023.10 - 至今</span>
                 </div>
+                <div class="exp-team-desc">团队全称“基于导师制的人才孵化站”，依托真实工程项目践行“干中学”，聚焦创新实践与综合能力培养。</div>
                 <div class="exp-sub">智慧医疗组 · 核心开发 & 信息化组 · 运维/开发</div>
                 <div class="exp-desc">
                     <ul>
@@ -439,15 +631,14 @@
             </div>
         </section>
 
-        <!-- 代表项目（核心项目突出）-->
         <section class="fade-in" style="animation-delay: 0.15s;">
-            <h2>代表项目</h2>
+            <h2>项目经历</h2>
             <div class="project-grid">
-                <!-- 智慧医疗Dian随访IM系统 -->
                 <div class="project-card">
                     <div class="project-name">
-                        <i data-lucide="message-square"></i> 智慧医疗Dian随访IM系统
-                        <span style="font-size: 0.7rem; font-weight: normal; background: var(--tag-bg); padding: 2px 8px; border-radius: 40px;">后端开发 · 2024.03 - 至今</span>
+                        <i data-lucide="message-square"></i>
+                        <span class="project-title">智慧医疗Dian随访IM系统</span>
+                        <span class="exp-date">后端开发 · 2024.03 - 至今</span>
                     </div>
                     <div class="project-desc">
                         <p>以微信公众号为入口的医患交流平台，实现病例长期保存与便捷随访，已成功上线稳定运行。</p>
@@ -457,40 +648,26 @@
                             <li>集成 DeepSeek 大语言模型与讯飞多模态能力，实现诊疗单文字智能识别。</li>
                             <li>基于 SSE 流式推送实现模型对话内容实时输出，优化前端体验，降低医生等待时延。</li>
                             <li>基于 JWT 鉴权，配合 Zap 高性能日志、Viper 配置管理，保障接口安全与可观测性。</li>
-                            <li>MySQL 消息持久化 + Redis 消息队列/缓存/幂等性处理，保证系统高并发场景稳定。</li>
-                            <li>负责随访小助手 Agent 开发，辅助医生高效搭建随访问卷与工作流。</li>
+                            <li>使用 Mysql 对消息做持久化存储，使用 Redis 做消息队列、缓存及幂等性处理。</li>
                         </ul>
                     </div>
                 </div>
-                <!-- 可扩展更多项目（如果之后增加，但此处保持原数据一致，仅一个核心项目即可，但风格一致。）-->
             </div>
-            <!-- 注: 根据提供的资料仅这一个主要项目，但简历布局完整 -->
         </section>
 
         <!-- 专业技能 -->
         <section class="fade-in" style="animation-delay: 0.2s;">
             <h2>专业技能</h2>
-            <div class="skills-cloud">
-                <span class="skill-item">Go / Golang</span>
-                <span class="skill-item">Gin / GORM</span>
-                <span class="skill-item">MySQL (索引/事务/锁)</span>
-                <span class="skill-item">Redis (缓存/穿透/雪崩)</span>
-                <span class="skill-item">GMP调度 / GC / 内存模型</span>
-                <span class="skill-item">Channel / Map / Slice 底层</span>
-                <span class="skill-item">设计模式 (单例/工厂/策略)</span>
-                <span class="skill-item">Docker / Docker-compose</span>
-                <span class="skill-item">Git 协作</span>
-                <span class="skill-item">数据结构 & 算法</span>
-                <span class="skill-item">计算机网络 / 操作系统</span>
-            </div>
-            <!-- 额外补充详细描述（原资料有熟悉细节）-->
-            <div style="margin-top: 1rem; background: var(--card-bg); padding: 1rem; border-radius: 1rem; border: 1px solid var(--border-light);">
-                <p style="font-size: 0.9rem; color: var(--text-secondary); display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                    <span>✅ 深入理解 Go GMP调度模型、GC机制、内存模型及slice/map/channel底层实现</span><br>
-                    <span>✅ Gin/Gorm 熟练运用，MySQL优化经验；Redis高并发场景处理（穿透/雪崩/击穿）</span><br>
-                    <span>✅ 熟练使用Docker、docker-compose 部署微服务，Git flow 规范协作</span><br>
-                    <span>✅ 掌握常用设计模式与常见算法/网络/OS知识</span>
-                </p>
+            <div class="skills-card">
+                <div class="skills-text">
+                    <p>熟悉 Go 语言的使用，熟悉 GMP 调度模型、GC 机制、内存模型；了解 map、channel、slice 底层实现。</p>
+                    <p>熟练使用 Gin、Gorm 框架。</p>
+                    <p>熟悉 MySQL，掌握索引、事务、锁等机制。</p>
+                    <p>熟悉 Redis 的使用，了解缓存穿透、缓存击穿、缓存雪崩等并发问题。</p>
+                    <p>了解常用的设计模式，如单例模式、工厂模式、策略模式、模板模式等。</p>
+                    <p>对 git、docker、docker-file、docker-compose 等常用工具有一定的使用经验。</p>
+                    <p>熟悉常见数据结构及算法，熟练掌握计算机网络及操作系统相关知识。</p>
+                </div>
             </div>
         </section>
 
@@ -499,10 +676,11 @@
             <h2>自我评价</h2>
             <div class="self-eval">
                 <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem;">
-                    <li>📌 快速学习能力：能够迅速掌握新技术并有效落地实际项目，主动调研前沿方案。</li>
-                    <li>📌 工程规范意识：严格遵守代码规范与开发流程，重视文档沉淀与团队协作。</li>
-                    <li>📌 责任心 & 领导力：曾担任大创项目负责人与项目组组长，善于沟通协调，推动项目交付。</li>
-                    <li>📌 技术热情：对微服务、分布式系统、gRPC 等方向保持浓厚兴趣，持续学习并投入实践。</li>
+                    <li>能够迅速掌握新技术，并将其有效应用于实际项目中。</li>
+                    <li>在开发过程中，严格遵守开发规范和代码规范，并注重文档编写。</li>
+                    <li>擅长与团队成员沟通协作，积极参与团队工作，对待工作有责任心上进心。</li>
+                    <li>曾担任大创负责人及项目组组长，具备团队组织与项目推进能力。</li>
+                    <li>对微服务、Agent开发等前沿技术有浓厚兴趣，愿意持续学习。</li>
                 </ul>
             </div>
         </section>
@@ -543,8 +721,7 @@
         };
 
         const savedTheme = localStorage.getItem('theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const defaultTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+        const defaultTheme = savedTheme || 'dark';
         applyTheme(defaultTheme);
 
         themeToggle.addEventListener('click', () => {
